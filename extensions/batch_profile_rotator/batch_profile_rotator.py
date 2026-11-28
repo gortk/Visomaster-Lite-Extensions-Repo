@@ -272,5 +272,10 @@ def setup(main_window):
         ext.set_enabled(True)
     gather_selection()
 
-    main_window.tabWidget.addTab(tab, "Profile Rotator")
+    # Tabs now live in the full-width row under the menu bar.
+    add_tab = getattr(main_window, "add_parameter_tab", None)
+    if add_tab is not None:
+        add_tab(tab, "Profile Rotator")
+    else:  # older builds without the top tab row
+        main_window.tabWidget.addTab(tab, "Profile Rotator")
     return ext
